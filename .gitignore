@@ -1,0 +1,32 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache / compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local databases and backups (do not commit personal/local roster data)
+roster.db
+roster_backup.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Local environment and secrets
+.env
+.streamlit/secrets.toml
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test / coverage output
+.pytest_cache/
+.coverage
+htmlcov/
