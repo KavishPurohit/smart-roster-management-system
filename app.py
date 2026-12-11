@@ -13,7 +13,7 @@ from roster_review import add_roster_assignment, remove_roster_assignment, reval
 st.set_page_config(page_title="Smart Roster Management", page_icon="📅", layout="wide")
 init_db()
 
-st.title("📅 Smart Roster Management System")
+st.title("Smart Roster Management System")
 st.caption("DataStraw internship assessment")
 
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -81,7 +81,7 @@ if page == "Overview":
 
 elif page == "Employees":
     st.header("Employee management")
-    with st.expander("➕ Add employee"):
+    with st.expander("Add employee"):
         pod_rows = fetch_all("SELECT id, name FROM pods WHERE active = 1 ORDER BY name")
         pod_map = {r["name"]: int(r["id"]) for r in pod_rows}
         with st.form("add_employee_form"):
@@ -145,7 +145,7 @@ elif page == "Employees":
 
 elif page == "Pods":
     st.header("Pod management")
-    with st.expander("➕ Add pod"):
+    with st.expander("Add pod"):
         with st.form("add_pod_form"):
             pod_name = st.text_input("Pod name")
             submitted = st.form_submit_button("Add pod", type="primary")
@@ -184,7 +184,7 @@ elif page == "Pods":
 
 elif page == "Brands":
     st.header("Brand management")
-    with st.expander("➕ Add brand"):
+    with st.expander("Add brand"):
         with st.form("add_brand_form"):
             brand_name = st.text_input("Brand name")
             description = st.text_area("Description", height=70)
@@ -250,7 +250,7 @@ elif page == "Assignments":
     brand_labels, brand_map = active_brand_options()
     process_labels, process_map = active_process_options()
     if employee_labels and brand_labels and process_labels:
-        with st.expander("➕ Add assignment"):
+        with st.expander("Add assignment"):
             with st.form("add_assignment_form"):
                 employee_label = st.selectbox("Employee", employee_labels)
                 brand_label = st.selectbox("Brand", brand_labels)
@@ -301,7 +301,7 @@ elif page == "Working Rules":
 
     brand_labels, brand_map = active_brand_options()
     process_labels, process_map = active_process_options()
-    with st.expander("➕ Add a brand/process operating rule"):
+    with st.expander("Add a brand/process operating rule"):
         if brand_labels and process_labels:
             with st.form("add_brand_process_rule_form"):
                 new_brand = st.selectbox("Brand", brand_labels, key="rule_new_brand")
@@ -466,7 +466,7 @@ elif page == "Roster Generator":
     selected_month_name = select_cols[1].selectbox("Month", month_names, index=date.today().month - 1)
     selected_month = month_names.index(selected_month_name) + 1
 
-    if st.button("⚙️ Generate Monthly Roster", type="primary", use_container_width=True):
+    if st.button("Generate Monthly Roster", type="primary", use_container_width=True):
         try:
             summary = generate_monthly_roster(int(selected_year), int(selected_month))
             st.success(
@@ -662,7 +662,7 @@ elif page == "Roster Review & Editing":
         rr1.metric("Saved status", str(chosen_run["status"]))
         rr2.metric("Recorded issues", before_issues)
         rr3.metric("Scheduled assignments", int(fetch_all("SELECT COUNT(*) AS n FROM roster_entries WHERE run_id = ?", (chosen_run_id,))[0]["n"]))
-        if st.button("🔎 Revalidate roster against current rules", type="primary"):
+        if st.button("Revalidate roster against current rules", type="primary"):
             result = revalidate_roster(chosen_run_id)
             st.success(f"Validation complete: {result['issue_count']} issue(s). Status: {result['status']}.")
             st.rerun()
@@ -760,7 +760,7 @@ elif page == "Roster Review & Editing":
         if current_status == "PUBLISHED":
             st.success("This roster is published and locked for editing.")
         elif current_issue_count == 0:
-            if st.button("✅ Publish this roster", type="primary"):
+            if st.button("Publish this roster", type="primary"):
                 execute("UPDATE roster_runs SET status = 'PUBLISHED' WHERE id = ?", (chosen_run_id,))
                 st.success("Roster published successfully.")
                 st.rerun()
