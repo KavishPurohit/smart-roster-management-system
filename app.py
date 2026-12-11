@@ -14,7 +14,6 @@ st.set_page_config(page_title="Smart Roster Management", page_icon="📅", layou
 init_db()
 
 st.title("Smart Roster Management System")
-st.caption("DataStraw internship assessment")
 
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 WEEKDAY_TO_NUMBER = {name: index for index, name in enumerate(WEEKDAYS)}
